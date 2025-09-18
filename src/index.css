@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*{
+  color: #fff;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  /* background-color: #111; fallback if gradient not applied */
+  
+    @apply bg-peach bg-[length:300%_300%] animate-peachFlow;
+  
+
+}
+
+/* Hide scrollbars */
+/* Peach background */
+.bg-peach {
+  background: linear-gradient(
+    135deg,
+    #ffb347,
+    #ffcc99,
+    #ff9a76,
+    #ff6f61,
+    #2c1a1d
+  );
+  background-size: 300% 300%;
+}
+.animate-peachFlow {
+  animation: peachFlow 15s ease-in-out infinite;
+}
+
+/* Burgundy background */
+.bg-burgundy {
+  background: linear-gradient(
+    135deg,
+    #2c1a1d,
+    #4a2c2a,
+    #6e3b3b,
+    #a67c76
+  );
+  background-size: 300% 300%;
+}
+.animate-burgundyFlow {
+  animation: burgundyFlow 1s ease-in-out infinite;
+}
+
+
+@keyframes flip-in {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(90deg) scale(0.9);
+  }
+  60% {
+    opacity: 0.6;
+    transform: perspective(1200px) rotateY(-10deg) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) scale(1);
+  }
+}
+
+.animate-flip-in {
+  animation: flip-in 1s ease-in-out;
+}
+
